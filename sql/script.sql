@@ -1,10 +1,7 @@
--- TP 12 : schéma du TP 11 (instructor, instructor_detail, course, review)
---         + student et table de jonction course_student (Many-to-Many)
 DROP SCHEMA IF EXISTS `hb-05-many-to-many`;
 CREATE SCHEMA `hb-05-many-to-many`;
 USE `hb-05-many-to-many`;
 
--- Ex. 5.1 : relation 1-1 (Instructor -> InstructorDetail)
 CREATE TABLE instructor_detail (
                                    id              INT NOT NULL AUTO_INCREMENT,
                                    youtube_channel VARCHAR(128) DEFAULT NULL,
@@ -24,7 +21,6 @@ CREATE TABLE instructor (
                                 REFERENCES instructor_detail (id)
 ) ENGINE=InnoDB;
 
--- Ex. 5.4 : relation 1-N / N-1 (Instructor <-> Course) ; la FK est dans "course"
 CREATE TABLE course (
                         id            INT NOT NULL AUTO_INCREMENT,
                         title         VARCHAR(128) DEFAULT NULL,
@@ -36,7 +32,6 @@ CREATE TABLE course (
                             REFERENCES instructor (id)
 ) ENGINE=InnoDB;
 
--- Ex. 5.5 : relation 1-N unidirectionnelle (Course -> Review) ; la FK est dans "review"
 CREATE TABLE review (
                         id        INT NOT NULL AUTO_INCREMENT,
                         comment   VARCHAR(256) DEFAULT NULL,
@@ -47,9 +42,6 @@ CREATE TABLE review (
                             REFERENCES course (id)
 ) ENGINE=InnoDB;
 
--- ===== TP 12 =====
-
--- Ex. 5.1 : relation N-N (Course <-> Student)
 CREATE TABLE student (
                          id         INT NOT NULL AUTO_INCREMENT,
                          first_name VARCHAR(45) DEFAULT NULL,
@@ -58,7 +50,6 @@ CREATE TABLE student (
                          PRIMARY KEY (id)
 ) ENGINE=InnoDB;
 
--- Table de jonction pure : elle ne contient QUE les deux FK
 CREATE TABLE course_student (
                                 course_id  INT NOT NULL,
                                 student_id INT NOT NULL,

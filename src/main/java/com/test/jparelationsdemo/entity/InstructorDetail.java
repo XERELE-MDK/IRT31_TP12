@@ -17,9 +17,6 @@ public class InstructorDetail {
     @Column(name = "hobby")
     private String hobby;
 
-    // Ex. 5.3 : côté INVERSE de la relation 1-1 bidirectionnelle (aucune colonne créée).
-    // REMOVE est volontairement absent de la cascade : supprimer un détail
-    // ne doit pas supprimer l'instructeur.
     @OneToOne(mappedBy = "instructorDetail",
             cascade = {CascadeType.DETACH, CascadeType.MERGE,
                     CascadeType.PERSIST, CascadeType.REFRESH})
@@ -65,8 +62,6 @@ public class InstructorDetail {
         this.instructor = instructor;
     }
 
-    // Le champ "instructor" n'est PAS dans toString() : Instructor.toString() affiche
-    // son détail, ce qui bouclerait à l'infini (StackOverflowError) en bidirectionnel.
     @Override
     public String toString() {
         return "InstructorDetail{" +

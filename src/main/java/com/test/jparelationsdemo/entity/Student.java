@@ -23,8 +23,6 @@ public class Student {
     @Column(name = "email")
     private String email;
 
-    // TP12 Ex. 5.1 : côté INVERSE de la relation N-N (mappedBy = champ "students" de Course).
-    // Pas de REMOVE : supprimer un étudiant ne doit pas supprimer ses cours.
     @ManyToMany(fetch = FetchType.LAZY,
             cascade = {CascadeType.PERSIST, CascadeType.MERGE,
                     CascadeType.DETACH, CascadeType.REFRESH},
@@ -80,8 +78,6 @@ public class Student {
         this.courses = courses;
     }
 
-    // Méthode utilitaire : met à jour les DEUX collections.
-    // C'est course.addStudent(this) qui compte pour la base (Course est propriétaire).
     public void addCourse(Course course) {
         if (courses == null) {
             courses = new ArrayList<>();
@@ -90,7 +86,6 @@ public class Student {
         course.addStudent(this);
     }
 
-    // "courses" n'est pas dans toString() : collection LAZY + boucle Course <-> Student.
     @Override
     public String toString() {
         return "Student{" +

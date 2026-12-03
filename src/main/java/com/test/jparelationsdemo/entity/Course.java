@@ -17,21 +17,15 @@ public class Course {
     @Column(name = "title")
     private String title;
 
-    // Ex. 5.4 : côté PROPRIÉTAIRE de la relation N-1 (FK instructor_id).
-    // Pas de REMOVE : supprimer un cours ne doit pas supprimer son instructeur.
     @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.DETACH, CascadeType.REFRESH})
     @JoinColumn(name = "instructor_id")
     private Instructor instructor;
 
-    // Ex. 5.5 : relation 1-N UNIDIRECTIONNELLE (la FK course_id est dans "review").
-    // Pas de mappedBy : Course est propriétaire. ALL : les avis vivent et meurent avec le cours.
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JoinColumn(name = "course_id")
     private List<Review> reviews;
 
-    // TP12 Ex. 5.1 : côté PROPRIÉTAIRE de la relation N-N (il déclare la table de jonction).
-    // Pas de REMOVE : supprimer un cours ne doit pas supprimer ses étudiants.
     @ManyToMany(fetch = FetchType.LAZY,
             cascade = {CascadeType.PERSIST, CascadeType.MERGE,
                     CascadeType.DETACH, CascadeType.REFRESH})
@@ -96,7 +90,6 @@ public class Course {
         this.students = students;
     }
 
-    // TP12 : méthode utilitaire côté propriétaire (c'est elle qui crée la ligne course_student).
     public void addStudent(Student student) {
         if (students == null) {
             students = new ArrayList<>();

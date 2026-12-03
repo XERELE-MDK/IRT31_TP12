@@ -7,7 +7,6 @@ import java.util.List;
 
 @Entity
 @Table(name = "instructor")
-// TP12 Ex. 5.7 : graphe nommé (version centralisée de @EntityGraph), utilisé par InstructorRepository.
 @NamedEntityGraph(name = "Instructor.coursesAndDetail",
         attributeNodes = {@NamedAttributeNode("courses"), @NamedAttributeNode("instructorDetail")})
 public class Instructor {
@@ -26,14 +25,10 @@ public class Instructor {
     @Column(name = "email")
     private String email;
 
-    // Ex. 5.1 : côté PROPRIÉTAIRE de la relation 1-1 (la FK instructor_detail_id est dans "instructor")
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "instructor_detail_id")
     private InstructorDetail instructorDetail;
 
-    // Ex. 5.4 : côté INVERSE de la relation 1-N (la FK instructor_id est dans "course").
-    // Pas de REMOVE : supprimer un instructeur ne supprime pas ses cours (durées de vie indépendantes).
-    // TP12 Ex. 5.6 : passé TEMPORAIREMENT en EAGER pour reproduire le N+1, puis remis en LAZY.
     @OneToMany(mappedBy = "instructor",
             fetch = FetchType.LAZY,
             cascade = {CascadeType.PERSIST, CascadeType.MERGE,
@@ -97,16 +92,14 @@ public class Instructor {
         this.courses = courses;
     }
 
-    // Méthode utilitaire (convention essentielle) : met à jour les DEUX côtés de la relation.
     public void add(Course tempCourse) {
         if (courses == null) {
             courses = new ArrayList<>();
         }
         courses.add(tempCourse);
-        tempCourse.setInstructor(this); // <-- côté propriétaire : renseigne la FK instructor_id
+        tempCourse.setInstructor(this);
     }
 
-    // "courses" n'est pas dans toString() (collection LAZY, boucle potentielle).
     @Override
     public String toString() {
         return "Instructor{" +

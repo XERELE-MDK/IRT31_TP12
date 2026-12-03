@@ -14,9 +14,6 @@ public class Review {
     @Column(name = "comment")
     private String comment;
 
-    // PAS d'annotation @ManyToOne Course ici :
-    // c'est ce qui rend la relation Course -> Review UNIDIRECTIONNELLE.
-
     public Review() {
     }
 
