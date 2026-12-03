@@ -7,6 +7,9 @@ import java.util.List;
 
 @Entity
 @Table(name = "instructor")
+// TP12 Ex. 5.7 : graphe nommé (version centralisée de @EntityGraph), utilisé par InstructorRepository.
+@NamedEntityGraph(name = "Instructor.coursesAndDetail",
+        attributeNodes = {@NamedAttributeNode("courses"), @NamedAttributeNode("instructorDetail")})
 public class Instructor {
 
     @Id
@@ -30,7 +33,9 @@ public class Instructor {
 
     // Ex. 5.4 : côté INVERSE de la relation 1-N (la FK instructor_id est dans "course").
     // Pas de REMOVE : supprimer un instructeur ne supprime pas ses cours (durées de vie indépendantes).
+    // TP12 Ex. 5.6 : passé TEMPORAIREMENT en EAGER pour reproduire le N+1, puis remis en LAZY.
     @OneToMany(mappedBy = "instructor",
+            fetch = FetchType.LAZY,
             cascade = {CascadeType.PERSIST, CascadeType.MERGE,
                     CascadeType.DETACH, CascadeType.REFRESH})
     private List<Course> courses;

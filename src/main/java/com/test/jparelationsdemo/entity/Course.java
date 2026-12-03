@@ -30,6 +30,18 @@ public class Course {
     @JoinColumn(name = "course_id")
     private List<Review> reviews;
 
+    // TP12 Ex. 5.1 : côté PROPRIÉTAIRE de la relation N-N (il déclare la table de jonction).
+    // Pas de REMOVE : supprimer un cours ne doit pas supprimer ses étudiants.
+    @ManyToMany(fetch = FetchType.LAZY,
+            cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+                    CascadeType.DETACH, CascadeType.REFRESH})
+    @JoinTable(
+            name = "course_student",
+            joinColumns = @JoinColumn(name = "course_id"),
+            inverseJoinColumns = @JoinColumn(name = "student_id")
+    )
+    private List<Student> students;
+
     public Course() {
     }
 
@@ -74,6 +86,22 @@ public class Course {
             reviews = new ArrayList<>();
         }
         reviews.add(review);
+    }
+
+    public List<Student> getStudents() {
+        return students;
+    }
+
+    public void setStudents(List<Student> students) {
+        this.students = students;
+    }
+
+    // TP12 : méthode utilitaire côté propriétaire (c'est elle qui crée la ligne course_student).
+    public void addStudent(Student student) {
+        if (students == null) {
+            students = new ArrayList<>();
+        }
+        students.add(student);
     }
 
     @Override
